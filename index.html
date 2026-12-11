@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palmy Agent — Web App</title>
+<meta name="description" content="Use Palmy Agent in your browser. Palmy Flask LLC. ChatGPT, Grok, Gemini and WhatsApp are names of their respective owners; Palmy Agent is not affiliated with OpenAI, xAI, Google, or Meta.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#131826;--panel2:#1a2133;--text:#f2f4f8;--muted:#9aa6bd;--accent:#7c5cff;--accent2:#00c2a8;--border:#26304a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:#9db4ff}header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:2}
+header img{width:40px;height:40px;border-radius:10px}header h1{font-size:19px;margin:0}header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.wrap{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 69px)}
+aside{border-right:1px solid var(--border);padding:16px;background:var(--panel)}
+aside h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.mode{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);color:var(--text);cursor:pointer}
+.mode[aria-pressed="true"]{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.mode small{display:block;color:var(--muted);margin-top:3px}
+main{display:flex;flex-direction:column;max-width:920px;width:100%;margin:0 auto;padding:20px}
+.banner{border:1px solid #6b5a1f;background:#2a230d;color:#ffe9a8;border-radius:14px;padding:12px 14px;font-size:14px}
+#log{flex:1;padding:20px 0;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:82%;padding:12px 14px;border-radius:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:linear-gradient(135deg,var(--accent),#4a7dff)}
+.palmy{align-self:flex-start;background:var(--panel2);border:1px solid var(--border)}
+.composer{display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:12px 0}
+textarea{flex:1;min-height:52px;max-height:160px;resize:vertical;border-radius:16px;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:14px;font:inherit}
+button.send{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border:0;border-radius:16px;padding:0 22px;font-weight:700;cursor:pointer}
+section{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);line-height:1.6}
+section h2{color:var(--text)} .shots{display:flex;gap:18px;flex-wrap:wrap}.shots img{width:220px;max-width:70vw;border-radius:22px;border:1px solid var(--border)}
+.btn{display:inline-block;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);color:var(--text);text-decoration:none;margin:4px 6px 4px 0}
+footer{padding:22px;text-align:center;color:var(--muted);border-top:1px solid var(--border);font-size:13px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--border)}nav{display:none}.msg{max-width:94%}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/icon.png" alt="Palmy Agent icon">
+  <div><h1>Palmy Agent</h1><p>Web app by Palmy Flask LLC</p></div>
+  <nav>
+    <a href="https://github.com/iimel3952-sketch/Palmy-Agent">App repo</a>
+    <a href="https://github.com/iimel3952-sketch/Palmy-Agent-Website">Website repo</a>
+    <a href="https://github.com/iimel3952-sketch/Palmy-Agent/releases/latest">Windows .exe</a>
+    <a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#support">Support</a>
+  </nav>
+</header>
+<div class="wrap">
+  <aside aria-label="Modes">
+    <h2>Mode</h2>
+    <div id="modes"></div>
+    <h2>Your data</h2>
+    <button class="mode" id="clear">Clear chats on this device<small>Deletes local web chats only</small></button>
+    <a class="btn" href="mailto:palmyflask@outlook.com?subject=Delete%20my%20Palmy%20Agent%20account">Delete account &amp; data</a>
+  </aside>
+  <main>
+    <div class="banner"><strong>Preview:</strong> no public Palmy backend is deployed yet, so live AI replies are <strong>not connected</strong> on this static page. Your messages are saved only in this browser and Palmy tells you that plainly — nothing is faked. Get the app for the current preview builds.</div>
+    <div id="log" aria-live="polite"></div>
+    <form class="composer" id="form">
+      <label class="sr" for="input" style="position:absolute;left:-9999px">Message Palmy</label>
+      <textarea id="input" placeholder="Message Palmy…" autocomplete="off"></textarea>
+      <button class="send" type="submit">Send</button>
+    </form>
+
+    <section id="get">
+      <h2>Get the app</h2>
+      <p>Windows: download <code>Palmy-Agent.exe</code> from the latest release. iPhone: Expo Go preview. TestFlight, App Store, and Google Play are <strong>not live yet</strong> — links will be added only when they are real. Palmy Agent is currently free; there is no paid plan, subscription, or in-app purchase today.</p>
+      <a class="btn" href="https://github.com/iimel3952-sketch/Palmy-Agent/releases/latest">Latest release / Windows .exe</a>
+      <a class="btn" href="https://github.com/iimel3952-sketch/Palmy-Agent">App code</a>
+      <a class="btn" href="https://github.com/iimel3952-sketch/Palmy-Agent-Website">Main website</a>
+      <div class="shots">
+        <figure><img src="docs/screenshot.png" alt="Palmy Agent app screenshot"><figcaption>App screenshot</figcaption></figure>
+        <figure><img src="docs/palmy-agent.gif" alt="Palmy Agent app modes animation"><figcaption>App modes</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <p>Full policy: <a href="PRIVACY.md">PRIVACY.md</a>. In short: account info and the chats/attachments you choose to send are used to provide the service; connected Outlook/GitHub/WhatsApp data is used only for what you ask, and sends/publishes ask first. We do not sell personal data. Microphone, photos/files, and Face ID/biometrics are used only when you use those features, and biometric data never leaves your device. Palmy Agent is not directed at children under 13.</p>
+      <p><strong>Delete your account and data:</strong> email <a href="mailto:palmyflask@outlook.com?subject=Delete%20my%20Palmy%20Agent%20account">palmyflask@outlook.com</a> from your account email, or use Settings → Support → Delete account &amp; data in the app.</p>
+    </section>
+
+    <section id="terms">
+      <h2>Terms</h2>
+      <p>Full terms: <a href="TERMS.md">TERMS.md</a>. ChatGPT, Grok, Gemini, and WhatsApp are names of their respective owners. Palmy Agent is not affiliated with, endorsed by, or claiming to be OpenAI, xAI, Google, or Meta, and uses no logos of theirs. A mode is live only when the app says it is connected. AI answers can be wrong — verify important information.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p><a href="mailto:palmyflask@outlook.com">palmyflask@outlook.com</a> · © 2026 Palmy Flask LLC. All rights reserved. See <a href="LICENSE.md">LICENSE.md</a> and <a href="COMPLIANCE_CHECKLIST.md">COMPLIANCE_CHECKLIST.md</a>.</p>
+    </section>
+  </main>
+</div>
+<footer>Palmy Agent web app · Palmy Flask LLC · Not affiliated with OpenAI, xAI, Google, or Meta.</footer>
+<script>
+const MODES=[
+ ["Palmy","Your Palmy assistant"],
+ ["WhatsApp","Not connected on web preview"],
+ ["ChatGPT","Not connected — no fake replies"],
+ ["Grok","Not connected until server key is set"],
+ ["Gemini","Not connected on web preview"],
+ ["Coding","Plugin tools live in the app (+ menu)"]
+];
+let mode=localStorage.getItem("palmy-web-mode")||"Palmy";
+let chats=[];
+try{chats=JSON.parse(localStorage.getItem("palmy-web-chats")||"[]")}catch(e){chats=[]}
+const modesEl=document.getElementById("modes"),log=document.getElementById("log");
+function renderModes(){modesEl.innerHTML="";MODES.forEach(([name,note])=>{
+  const b=document.createElement("button");b.className="mode";b.setAttribute("aria-pressed",name===mode?"true":"false");
+  b.innerHTML=name+"<small></small>";b.querySelector("small").textContent=note;
+  b.onclick=()=>{mode=name;localStorage.setItem("palmy-web-mode",mode);renderModes()};
+  modesEl.appendChild(b);});}
+function add(who,text,save=true){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);
+  if(save){chats.push({who,text,mode});localStorage.setItem("palmy-web-chats",JSON.stringify(chats));}
+  window.scrollTo(0,document.body.scrollHeight);}
+renderModes();
+if(chats.length){chats.forEach(c=>add(c.who,c.text,false));}
+else{add("palmy","Hi, I'm Palmy. This web preview saves chats only in your browser — live AI is not connected here yet, so I won't fake an answer. Get the app from the links below, or leave a message here for when the backend is live.",false);}
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();
+  const input=document.getElementById("input"),text=input.value.trim();if(!text)return;
+  add("me",text);input.value="";
+  add("palmy","Saved locally in "+mode+" mode. Live replies are not connected on this static web preview yet (no public backend deployed), so there's no AI answer to show. Support: palmyflask@outlook.com");});
+document.getElementById("clear").onclick=()=>{chats=[];localStorage.removeItem("palmy-web-chats");log.innerHTML="";
+  add("palmy","Cleared. Chats on this device are deleted.",false);};
+</script>
+</body>
+</html>
